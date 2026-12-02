@@ -439,11 +439,8 @@ body.home-screen>header .headbtn{width:42px;height:42px;border:1px solid #f0e2e8
 .detail-image{background:#fff}
 #cartItems img,#wishItems img,.cart-product-photo img,.seller-product-item img{object-fit:contain!important;object-position:center;background:#fff;padding:3px}
 .detail-original-photo img{object-fit:contain;background:#fff}
-.home-promo-art{position:relative;background:radial-gradient(circle at 50% 46%,#fff 0 25%,transparent 26%),linear-gradient(140deg,#f5dfe8,#faeef2 55%,#f0d7e1)}
-.home-promo-art img{display:none}
-.home-promo-art:before,.home-promo-art:after{position:absolute;display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;background:#fff9;color:#b25778;box-shadow:0 12px 30px #6a354012}
-.home-promo-art:before{content:"✦";width:clamp(62px,10vw,140px);height:clamp(62px,10vw,140px);font-size:clamp(36px,4.5vw,64px)}
-.home-promo-art:after{content:"";width:clamp(92px,14vw,190px);height:clamp(92px,14vw,190px);border-color:#fff8;background:transparent}
+.home-promo-art{position:relative;background:#fff}
+.home-promo-art img{display:block;width:100%;height:100%;max-height:238px;object-fit:cover;object-position:center;background:#fff}
 .home-promo-art{isolation:isolate}
 .home-promo-art .home-ritual-note{position:absolute;z-index:1;right:4%;bottom:10%;padding:8px 10px;border:1px solid #f0dfe6;border-radius:999px;background:#fff;color:#745360;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:0 5px 16px #63334712}
 </style>
@@ -454,7 +451,7 @@ body.home-screen>header .headbtn{width:42px;height:42px;border:1px solid #f0e2e8
 <div id="homeContent">
 <div class="home-welcome"><h1>Beauty, made yours.</h1><p>Discover beauty essentials from shops across Ghana.</p></div>
 <label class="home-product-search" id="homeProductSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="homeProductSearchInput" type="search" placeholder="Search beauty products, shops and more..." aria-label="Search GlowHub products and shops" oninput="renderProducts()"><button type="button" aria-label="Clear search" onclick="clearGlowHubSearch()">×</button></label>
-<section class="home-promo" aria-label="GlowHub beauty picks"><div class="home-promo-copy"><span class="home-promo-kicker">Your beauty, your ritual</span><h2>Find the little things that make you glow.</h2><p>Browse skincare, haircare, fragrance and more from Ghanaian beauty shops.</p><button class="btn" type="button" onclick="showAllGlowHubProducts()">Explore products</button></div><div class="home-promo-art" aria-hidden="true"><span class="home-ritual-note">Glow with intention</span></div></section>
+<section class="home-promo" aria-label="GlowHub beauty picks"><div class="home-promo-copy"><span class="home-promo-kicker">Your beauty, your ritual</span><h2>Find the little things that make you glow.</h2><p>Browse skincare, haircare, fragrance and more from Ghanaian beauty shops.</p><button class="btn" type="button" onclick="showAllGlowHubProducts()">Explore products</button></div><div class="home-promo-art"><img src="assets/mega-growth-haircare-collection.png" alt="Hair-care products shown in the supplied Mega Growth collection photo" loading="eager" decoding="async" onerror="this.onerror=null;this.alt='Mega Growth hair-care inspiration image unavailable'"><span class="home-ritual-note">Hair-care inspiration</span></div></section>
 <aside class="home-promo-secondary"><div><strong>Beauty finds close to home</strong><span>Discover local shops and explore their locations around Accra.</span></div><button class="btn light" type="button" onclick="openShopMap()">Explore nearby shops</button></aside>
 <section class="home-store-section" id="homeCategoriesSection"><div class="home-section-heading"><h2>Shop by category</h2><button class="home-all-link home-category-reset" type="button" onclick="setHomeCategory('All','Most popular')">All beauty</button></div><div id="homeCategoryGrid" class="home-category-grid" aria-label="Beauty categories"></div></section>
 <section class="home-discovery-section" id="homeDiscoverySection" aria-labelledby="homeDiscoveryTitle"><div class="home-discovery-heading"><div><h2 id="homeDiscoveryTitle">Discover your next favorite</h2><p>Fresh finds, beauty rituals and local shops worth knowing.</p></div><span class="home-discovery-count" id="homeDiscoveryCount"></span></div><div class="home-discovery-grid" id="homeDiscoveryGrid" aria-live="polite"></div></section>
