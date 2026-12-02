@@ -362,27 +362,29 @@ body.home-screen>header .headbtn{width:42px;height:42px;border:1px solid #f0e2e8
 .discovery-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #482a3715}
 .discovery-card[role=link]{cursor:pointer}
 .discovery-main{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left}
-.discovery-photo{position:relative;display:grid;min-height:118px;place-items:center;overflow:hidden;background:linear-gradient(120deg,#f9edf1,#f3e8ec 45%,#faf2f5);isolation:isolate}
+.discovery-photo{position:relative;display:grid;aspect-ratio:4/5;min-height:0;place-items:center;overflow:hidden;background:linear-gradient(145deg,#fbf4f6,#f3e9ed);isolation:isolate}
 .discovery-photo:has(img:not(.is-loaded)):before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,transparent 25%,#fff9 45%,transparent 65%);transform:translateX(-100%);animation:glow-shimmer 1.5s infinite}
-.discovery-photo img{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.discovery-photo img{position:relative;z-index:1;display:block;width:100%;height:100%;min-height:0;object-fit:contain;padding:8px}
+.discovery-image-fallback{display:grid;width:100%;height:100%;place-items:center;color:#a35b78;font-size:42px}
 .discovery-copy{padding:13px 14px 15px}
 .discovery-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;color:#947c88;font-size:11px}
 .discovery-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#fbf0f4;color:#a34168;font-size:10px;font-weight:750;letter-spacing:.02em}
 .discovery-copy h3{margin:0;color:#35232c;font-size:15px;line-height:1.38;font-weight:750}
 .discovery-copy p{margin:6px 0 0;color:#816b76;font-size:12px;line-height:1.5}
 .discovery-product-footer{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:11px}
-.discovery-price{color:#3a2330;font-size:15px;font-weight:800}
+.discovery-price{color:#3a2330;font-size:15px;font-weight:800;line-height:1.3}
+.discovery-price-on-request{font-size:12px}
 .discovery-actions{display:flex;align-items:center;gap:7px}
 .discovery-icon-button{display:grid;width:36px;height:36px;flex:none;place-items:center;border:1px solid #f0e2e8;border-radius:50%;background:#fff;color:#c64278;font-size:20px;line-height:1}
 .discovery-icon-button:hover,.discovery-icon-button[aria-pressed=true]{background:#fff0f5;color:#ca2a70}
 .discovery-favourite{position:absolute;top:10px;right:10px;z-index:3;box-shadow:0 2px 9px #3f25341f}
-.discovery-shop-photo{min-height:168px;background:linear-gradient(145deg,#f8e4ed,#f2d5e0)}
-.discovery-shop-photo img{width:100%;height:100%;min-height:168px;max-height:225px;object-fit:cover}
+.discovery-shop-photo{aspect-ratio:4/3;background:linear-gradient(145deg,#fbf4f6,#f3e9ed)}
+.discovery-shop-photo img{width:100%;height:100%;min-height:0;max-height:none;object-fit:contain}
 .discovery-shop-initial{position:absolute;display:grid;width:72px;height:72px;place-items:center;border:1px solid #ffffffb3;border-radius:24px;background:#fff8;color:#8f4969;font-size:32px;backdrop-filter:blur(8px)}
 .discovery-shop-button{margin-top:12px;padding:9px 13px;border-radius:999px;background:#f8edf2;color:#873452;font-size:12px;font-weight:750}
 .discovery-editorial{padding:0}
-.discovery-editorial .discovery-photo{min-height:172px}
-.discovery-editorial .discovery-photo img{width:100%;max-height:300px;object-fit:cover}
+.discovery-editorial .discovery-photo{aspect-ratio:4/5;min-height:0}
+.discovery-editorial .discovery-photo img{width:100%;height:100%;max-height:none;object-fit:contain}
 .discovery-editorial .discovery-copy{padding:15px}
 .discovery-editorial h3{font:500 22px/1.16 Georgia,"Times New Roman",serif}
 .discovery-promo{padding:20px;background:linear-gradient(150deg,#f8e8ed,#f5dbe5)}
@@ -407,10 +409,9 @@ body.home-screen>header .headbtn{width:42px;height:42px;border:1px solid #f0e2e8
 	.discovery-card{margin-bottom:12px;border-radius:15px}
 	.discovery-copy{padding:11px}
 	.discovery-copy h3{font-size:14px}
-	.discovery-photo{min-height:95px}
-	.discovery-shop-photo{min-height:124px}
-	.discovery-shop-photo img{min-height:124px}
-	.discovery-editorial .discovery-photo{min-height:128px}
+	.discovery-photo{aspect-ratio:4/5;min-height:0}
+	.discovery-shop-photo{aspect-ratio:4/3;min-height:0}
+	.discovery-editorial .discovery-photo{aspect-ratio:4/5;min-height:0}
 	.discovery-promo{padding:14px}
 	.discovery-promo h3,.discovery-editorial h3{font-size:19px}
 	.home-discovery-heading{align-items:flex-start}
@@ -426,6 +427,25 @@ body.home-screen>header .headbtn{width:42px;height:42px;border:1px solid #f0e2e8
 	.discovery-copy{padding:9px}
 }
 @media(prefers-reduced-motion:reduce){.discovery-card,#homeCategoryGrid .home-category-card{transition:none}.discovery-photo:has(img:not(.is-loaded)):before{animation:none}}
+.home-product-art{background:#fff}
+.home-product-art img{object-fit:contain;object-position:center;background:#fff;padding:12px}
+.p-art{height:auto;min-height:0;aspect-ratio:4/5;background:#fff}
+.p-art img{width:100%;height:100%;object-fit:contain!important;object-position:center;background:#fff;padding:12px}
+.list-art{background:#fff}
+.list-art img{width:100%;height:100%;object-fit:contain!important;object-position:center;background:#fff;padding:8px}
+.discovery-photo{background:#fff}
+.discovery-photo img{object-fit:contain;object-position:center;background:#fff}
+.discovery-shop-photo{background:#fff}
+.detail-image{background:#fff}
+#cartItems img,#wishItems img,.cart-product-photo img,.seller-product-item img{object-fit:contain!important;object-position:center;background:#fff;padding:3px}
+.detail-original-photo img{object-fit:contain;background:#fff}
+.home-promo-art{position:relative;background:radial-gradient(circle at 50% 46%,#fff 0 25%,transparent 26%),linear-gradient(140deg,#f5dfe8,#faeef2 55%,#f0d7e1)}
+.home-promo-art img{display:none}
+.home-promo-art:before,.home-promo-art:after{position:absolute;display:grid;place-items:center;border:1px solid #fff9;border-radius:50%;background:#fff9;color:#b25778;box-shadow:0 12px 30px #6a354012}
+.home-promo-art:before{content:"✦";width:clamp(62px,10vw,140px);height:clamp(62px,10vw,140px);font-size:clamp(36px,4.5vw,64px)}
+.home-promo-art:after{content:"";width:clamp(92px,14vw,190px);height:clamp(92px,14vw,190px);border-color:#fff8;background:transparent}
+.home-promo-art{isolation:isolate}
+.home-promo-art .home-ritual-note{position:absolute;z-index:1;right:4%;bottom:10%;padding:8px 10px;border:1px solid #f0dfe6;border-radius:999px;background:#fff;color:#745360;font-size:10px;font-weight:700;white-space:nowrap;box-shadow:0 5px 16px #63334712}
 </style>
 </head>
 <body>
@@ -434,7 +454,7 @@ body.home-screen>header .headbtn{width:42px;height:42px;border:1px solid #f0e2e8
 <div id="homeContent">
 <div class="home-welcome"><h1>Beauty, made yours.</h1><p>Discover beauty essentials from shops across Ghana.</p></div>
 <label class="home-product-search" id="homeProductSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="homeProductSearchInput" type="search" placeholder="Search beauty products, shops and more..." aria-label="Search GlowHub products and shops" oninput="renderProducts()"><button type="button" aria-label="Clear search" onclick="clearGlowHubSearch()">×</button></label>
-<section class="home-promo" aria-label="GlowHub beauty picks"><div class="home-promo-copy"><span class="home-promo-kicker">Your beauty, your ritual</span><h2>Find the little things that make you glow.</h2><p>Browse skincare, haircare, fragrance and more from Ghanaian beauty shops.</p><button class="btn" type="button" onclick="showAllGlowHubProducts()">Explore products</button></div><div class="home-promo-art"><img src="assets/face-facts-niacinamide-serum.jpeg" alt="Face Facts Niacinamide Serum" loading="eager"></div></section>
+<section class="home-promo" aria-label="GlowHub beauty picks"><div class="home-promo-copy"><span class="home-promo-kicker">Your beauty, your ritual</span><h2>Find the little things that make you glow.</h2><p>Browse skincare, haircare, fragrance and more from Ghanaian beauty shops.</p><button class="btn" type="button" onclick="showAllGlowHubProducts()">Explore products</button></div><div class="home-promo-art" aria-hidden="true"><span class="home-ritual-note">Glow with intention</span></div></section>
 <aside class="home-promo-secondary"><div><strong>Beauty finds close to home</strong><span>Discover local shops and explore their locations around Accra.</span></div><button class="btn light" type="button" onclick="openShopMap()">Explore nearby shops</button></aside>
 <section class="home-store-section" id="homeCategoriesSection"><div class="home-section-heading"><h2>Shop by category</h2><button class="home-all-link home-category-reset" type="button" onclick="setHomeCategory('All','Most popular')">All beauty</button></div><div id="homeCategoryGrid" class="home-category-grid" aria-label="Beauty categories"></div></section>
 <section class="home-discovery-section" id="homeDiscoverySection" aria-labelledby="homeDiscoveryTitle"><div class="home-discovery-heading"><div><h2 id="homeDiscoveryTitle">Discover your next favorite</h2><p>Fresh finds, beauty rituals and local shops worth knowing.</p></div><span class="home-discovery-count" id="homeDiscoveryCount"></span></div><div class="home-discovery-grid" id="homeDiscoveryGrid" aria-live="polite"></div></section>
@@ -495,7 +515,7 @@ const shops=[
 {name:'Diva Cosmetics',area:'Labone',lat:5.568,long:-0.165,emoji:'💄',rating:'4.5'}];
 const categories=[{name:'Most Popular',value:'All'},{name:'Perfumes',value:'Fragrance'},{name:'Facial Care',value:'Skincare'},{name:'Body Care',value:'Body Care'},{name:'Antiperspirant & Deodorants',value:'Deodorants'},{name:'Hair Products',value:'Haircare'},{name:'Makeup',value:'Makeup'}];
 const homeCategories=[{name:'All',value:'All',emoji:'✨'},{name:'Makeup',value:'Makeup',emoji:'💄'},{name:'Skincare',value:'Skincare',emoji:'🧴'},{name:'Haircare',value:'Haircare',emoji:'🪮'},{name:'Fragrance',value:'Fragrance',emoji:'🌷'},{name:'Body Care',value:'Body Care',emoji:'🧴'}];
-function catalogProductImage(product){return product.image}
+function catalogProductImage(product){const studioImages={'23':'assets/dove-mencare-invisible-dry-studio.jpg','25':'assets/ors-olive-oil-nourishing-sheen-spray-studio.jpg','29':'assets/shine-and-jam-edge-control-gel-studio.jpg','33':'assets/kangfa-curl-keeper-hair-lotion-studio.jpg','36':'assets/kleen-clarifying-toner-studio.jpg'};return studioImages[String(product.id)]||product.image}
 function isIllustrativePhoto(){return false}
 const glowHubCategoryCards=[{name:'Baby Care',value:'Baby Care',emoji:'👶'},{name:'Body Splash, Mist & Perfume',value:'Fragrance',emoji:'🌸'},{name:'Antiperspirant & Deodorants',value:'Deodorants',emoji:'🧴'},{name:'Facial Wash, Scrubs & Peel Off Mask',value:'Facial Wash, Scrubs & Peel Off Mask',emoji:'🫧'},{name:'Facial Toners & Cleansers',value:'Facial Toners & Cleansers',emoji:'💧'},{name:'Facial Serums',value:'Facial Serums',emoji:'✨'},{name:'Hair Products',value:'Haircare',emoji:'🪮'},{name:'Makeup',value:'Makeup',emoji:'💄'},{name:'Body Care',value:'Body Care',emoji:'🧴'}];
 let category='All',homeCategoryLabel='Most popular',anitaCategory='All',cart=JSON.parse(localStorage.getItem('gh_cart')||'{}'),wishlist=JSON.parse(localStorage.getItem('gh_wish')||'[]'),anitaProductQuery='',detailQuantity=1,detailProductId=0;
@@ -505,7 +525,7 @@ function persist(){localStorage.setItem('gh_cart',JSON.stringify(cart));localSto
 function productCard(p){let out=p.stockVerified&&p.stock===0,badges=`${p.isPopular?'<span class="product-badge popular">Popular</span>':''}${p.originalPrice>p.price?`<span class="product-badge discount">-${Math.round((1-p.price/p.originalPrice)*100)}%</span>`:''}`,image=p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy" draggable="false" onerror="this.onerror=null;this.replaceWith(document.createTextNode('🧴'))">`:p.emoji,categoryLabel=p.categoryLabel||p.category,price=`<span class="price">${fmt(p.price)}</span>${p.originalPrice>p.price?`<span class="original-price">${fmt(p.originalPrice)}</span>`:''}`;return `<article class="product" onclick="showProductDetails(${p.id})"><div class="product-badges">${badges}</div><button class="heart" aria-label="${wishlist.includes(p.id)?'Remove from':'Add to'} wishlist" onclick="event.stopPropagation();toggleWish(${p.id})">${wishlist.includes(p.id)?'♥':'♡'}</button><div class="p-art">${image}</div><div class="p-info"><h3>${p.name}</h3><p>${p.brand} · ${categoryLabel}${p.size?` · ${p.size}`:''}</p><div class="pfoot"><div class="price-line">${price}</div><button class="add" aria-label="Add ${p.name} to cart" ${out?'disabled':''} onclick="event.stopPropagation();addCart(${p.id})">${out?'×':'+'}</button></div><p class="availability ${out?'out-stock':'in-stock'}">${out?'Out of stock':'In stock'}</p></div></article>`}
 function productListItem(p){let out=p.stockVerified&&p.stock===0,image=p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy" draggable="false" onerror="this.onerror=null;this.replaceWith(document.createTextNode('🧴'))">`:p.emoji,categoryLabel=p.categoryLabel||p.category;return `<article class="list-product" onclick="showProductDetails(${p.id})"><div class="list-copy">${p.isPopular?'<span class="product-badge popular">Popular</span>':''}<h3>${p.name}</h3><p>${p.brand} · ${categoryLabel}${p.size?` · ${p.size}`:''}</p><div class="price-line">${fmt(p.price)} ${p.originalPrice>p.price?`<span class="original-price">${fmt(p.originalPrice)}</span><span class="product-badge discount">-${Math.round((1-p.price/p.originalPrice)*100)}%</span>`:''}</div><p class="${out?'out-stock':'in-stock'}">${out?'Out of stock':'In stock'}</p></div><div class="list-art">${image}<button class="add" aria-label="Add ${p.name} to cart" ${out?'disabled':''} onclick="event.stopPropagation();addCart(${p.id})">${out?'×':'+'}</button></div></article>`}
 function homeProductCard(p){let out=p.stockVerified&&p.stock===0,image=p.image?`<img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('${p.emoji||'🧴'}'))">`:`<span class="home-product-emoji" aria-hidden="true">${p.emoji||'🧴'}</span>`;return `<article class="home-product-card" onclick="showProductDetails(${p.id})"><div class="home-product-art">${image}<button class="home-product-plus" type="button" aria-label="Add ${p.name} to cart" ${out?'disabled':''} onclick="event.stopPropagation();addCart(${p.id})">+</button></div><div class="home-product-copy"><span class="home-product-name">${p.name}</span><small class="home-product-brand">${p.brand}</small><strong class="home-product-price">${fmt(p.price)}</strong><small class="availability ${out?'out-stock':'in-stock'}">${out?'Out of stock':'In stock'}</small></div></article>`}
-function renderCategories(){const grid=document.getElementById('homeCategoryGrid');if(!grid)return;grid.innerHTML=glowHubCategoryCards.map(item=>{let product=products.find(p=>(p.homeCategory||p.category)===item.value&&p.shop!=='Anita Cosmetics')||products.find(p=>(p.homeCategory||p.category)===item.value),image=product&&product.image?`<img src="${catalogProductImage(product)}" alt="" loading="lazy" onerror="this.onerror=null;this.replaceWith(document.createTextNode('${item.emoji}'))">`:`<span aria-hidden="true">${product?product.emoji:item.emoji}</span>`;return `<button class="home-category-card" type="button" onclick="setHomeCategory('${item.value}','${item.name}')"><span class="home-category-name">${item.name}</span><span class="home-category-art">${image}</span></button>`}).join('')}
+function renderCategories(){const grid=document.getElementById('homeCategoryGrid');if(!grid)return;grid.innerHTML=glowHubCategoryCards.map(item=>`<button class="home-category-card" type="button" onclick="setHomeCategory('${item.value}','${item.name}')"><span class="home-category-name">${item.name}</span><span class="home-category-art"><span aria-hidden="true">${item.emoji}</span></span></button>`).join('')}
 function renderProducts(){const input=document.getElementById('homeProductSearchInput'),query=input?input.value.trim().toLowerCase():'',found=products.filter(p=>(category==='All'||(p.homeCategory||p.category).toLowerCase()===category.toLowerCase())&&(`${p.name} ${p.brand} ${p.category} ${p.homeCategory||''} ${p.categoryLabel||''}`).toLowerCase().includes(query));document.getElementById('homePopularTitle').textContent=category==='All'?'Most popular':(homeCategoryLabel||category);document.getElementById('homePopularProducts').innerHTML=found.length?found.map(homeProductCard).join(''):'<p class="empty">No matching products found.</p>'}
 function setHomeCategory(value,label){category=value;homeCategoryLabel=label||value;renderProducts();document.getElementById('homeMostPopular').scrollIntoView({behavior:'smooth',block:'start'})}
 function setCategory(value){const selected=homeCategories.find(item=>item.value===value);setHomeCategory(value,selected?selected.name:value)}
@@ -800,12 +820,11 @@ function discoveryImage(product){
 	return `<img src="${ghEscape(source)}" alt="${ghEscape(product.name)}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.onerror=null;this.replaceWith(document.createTextNode('${emoji}'))">`;
 }
 function discoveryProductCard(product,recommended=false){
-	const id=String(product.id),saved=wishlist.some(item=>String(item)===id),out=ghOut(product),discount=Number(product.originalPrice)>Number(product.price);
-	return `<article class="discovery-card discovery-product"><button class="discovery-main" type="button" data-discovery-action="product" data-product-id="${ghEscape(id)}" aria-label="View ${ghEscape(product.name)}"><div class="discovery-photo">${discoveryImage(product)}</div><div class="discovery-copy"><div class="discovery-meta"><span class="discovery-chip">${ghEscape(product.categoryLabel||product.homeCategory||product.category||'Beauty')}</span>${recommended?'<span class="discovery-chip">Recommended for you</span>':''}${discount?`<span class="discovery-chip">-${Math.round((1-Number(product.price)/Number(product.originalPrice))*100)}%</span>`:''}</div><h3>${ghEscape(product.name)}</h3><p>${ghEscape(product.brand||product.shop||'GlowHub')} · ${ghEscape(product.shop||'GlowHub')}</p><div class="discovery-product-footer"><strong class="discovery-price">${fmt(product.price)}</strong><span class="muted">${out?'Out of stock':ghAvailable(product)?'Available':'View details'}</span></div></div></button><button class="discovery-icon-button discovery-favourite" type="button" data-discovery-action="wishlist" data-product-id="${ghEscape(id)}" aria-label="${saved?'Remove from':'Add to'} wishlist: ${ghEscape(product.name)}" aria-pressed="${saved}">${saved?'♥':'♡'}</button></article>`;
+	const id=String(product.id),saved=wishlist.some(item=>String(item)===id),out=ghOut(product),price=Number(product.price)||0,discount=Number(product.originalPrice)>price;
+	return `<article class="discovery-card discovery-product"><button class="discovery-main" type="button" data-discovery-action="product" data-product-id="${ghEscape(id)}" aria-label="View ${ghEscape(product.name)}"><div class="discovery-photo">${discoveryImage(product)}</div><div class="discovery-copy"><div class="discovery-meta"><span class="discovery-chip">${ghEscape(product.categoryLabel||product.homeCategory||product.category||'Beauty')}</span>${recommended?'<span class="discovery-chip">Recommended for you</span>':''}${discount?`<span class="discovery-chip">-${Math.round((1-price/Number(product.originalPrice))*100)}%</span>`:''}</div><h3>${ghEscape(product.name)}</h3><p>${ghEscape(product.brand||product.shop||'GlowHub')} · ${ghEscape(product.shop||'GlowHub')}</p><div class="discovery-product-footer"><strong class="discovery-price ${price?'':'discovery-price-on-request'}">${price?fmt(price):'Price on request'}</strong><span class="muted">${out?'Out of stock':price?(ghAvailable(product)?'Available':'View details'):'Confirm with shop'}</span></div></div></button><button class="discovery-icon-button discovery-favourite" type="button" data-discovery-action="wishlist" data-product-id="${ghEscape(id)}" aria-label="${saved?'Remove from':'Add to'} wishlist: ${ghEscape(product.name)}" aria-pressed="${saved}">${saved?'♥':'♡'}</button></article>`;
 }
 function discoveryShopCard(shop,index){
-	const shopProducts=products.filter(product=>product.shop===shop.name),spotlight=shopProducts[0];
-	return `<article class="discovery-card discovery-shop"><button class="discovery-main" type="button" data-discovery-action="shop" data-shop-index="${index}" aria-label="Visit ${ghEscape(shop.name)}"><div class="discovery-photo discovery-shop-photo">${spotlight?discoveryImage(spotlight):`<span class="discovery-shop-initial" aria-hidden="true">${ghEscape(shop.emoji||'✿')}</span>`}</div><div class="discovery-copy"><div class="discovery-meta"><span class="discovery-chip">Beauty shop</span>${shop.verified===true?'<span class="discovery-chip">Verified</span>':''}</div><h3>${ghEscape(shop.name)}</h3><p>${ghEscape(shop.area||'Local beauty shop')}${shop.approximate?' · Approximate location':''}</p><span class="discovery-shop-button">Explore shop <span aria-hidden="true">→</span></span></div></button></article>`;
+	return `<article class="discovery-card discovery-shop"><button class="discovery-main" type="button" data-discovery-action="shop" data-shop-index="${index}" aria-label="Visit ${ghEscape(shop.name)}"><div class="discovery-photo discovery-shop-photo"><span class="discovery-shop-initial" aria-hidden="true">${ghEscape(shop.emoji||'✿')}</span></div><div class="discovery-copy"><div class="discovery-meta"><span class="discovery-chip">Beauty shop</span>${shop.verified===true?'<span class="discovery-chip">Verified</span>':''}</div><h3>${ghEscape(shop.name)}</h3><p>${ghEscape(shop.area||'Local beauty shop')}${shop.approximate?' · Approximate location':''}</p><span class="discovery-shop-button">Explore shop <span aria-hidden="true">→</span></span></div></button></article>`;
 }
 function discoveryEditorialCard(product){
 	return `<article class="discovery-card discovery-editorial"><button class="discovery-main" type="button" data-discovery-action="product" data-product-id="${ghEscape(product.id)}" aria-label="Explore ${ghEscape(product.name)}"><div class="discovery-photo">${discoveryImage(product)}</div><div class="discovery-copy"><span class="discovery-chip">The Glow edit</span><h3>Little rituals, lovely results.</h3><p>Meet a feel-good beauty pick from a local shop and make it part of your everyday.</p></div></button></article>`;
