@@ -318,16 +318,126 @@ body:not(.home-screen) .legacy-header{display:flex;width:100%;align-items:center
 	.bottom button .nav-label{font-size:10px}
 }
 </style>
+<style>
+body.home-screen{background:#fffcfd;color:#30212a}
+body.home-screen>header{max-width:1160px;padding-top:14px;padding-bottom:14px}
+body.home-screen>header .brand{color:#30212a;font-size:26px;font-weight:850;letter-spacing:-1.2px}
+body.home-screen>header .brand b{color:#d82c79}
+body.home-screen>header .headbtn{width:42px;height:42px;border:1px solid #f0e2e8;border-radius:50%;background:#fff;color:#513543}
+.home-main{max-width:1160px;padding:20px 24px 48px}
+.home-welcome{margin:12px 0 20px}
+.home-welcome h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(34px,5vw,56px);font-weight:500;letter-spacing:-1.8px;color:#3b2330}
+.home-welcome p{font-size:15px;color:#846c78}
+.home-product-search{margin:18px 0 24px;border-radius:999px;padding:0 20px;box-shadow:0 8px 24px #5c273d0c}
+.home-product-search input{font-size:15px}
+.home-promo{min-height:260px;grid-template-columns:minmax(0,1.15fr) minmax(240px,.85fr);margin:18px 0 26px;padding:32px;border-radius:24px;background:linear-gradient(112deg,#f9e9ef 0%,#f7dce7 54%,#edc3d4 100%);box-shadow:0 12px 36px #582c400c}
+.home-promo-kicker{color:#a3486b;letter-spacing:.15em}
+.home-promo h2{font-family:Georgia,"Times New Roman",serif;font-weight:500;letter-spacing:-1px}
+.home-promo p{font-size:15px}
+.home-promo-art{min-height:204px;border-radius:18px;background:#fff8fa;overflow:hidden}
+.home-promo-art img{max-height:238px;object-fit:contain;filter:drop-shadow(0 10px 12px #5034431a)}
+.home-promo .btn{border-radius:999px;padding:13px 20px;background:#38232f}
+.home-promo-secondary{margin:0 0 32px;padding:16px 20px;border:1px solid #f0e2e8;border-left:3px solid #d82c79;border-radius:16px;background:#fff}
+.home-promo-secondary strong{color:#3b2330}
+.home-promo-secondary span{display:block;margin-top:4px}
+.home-store-section{margin-bottom:28px}
+.home-section-heading h2{font-family:Georgia,"Times New Roman",serif;font-size:25px;font-weight:500;letter-spacing:-.35px;color:#3b2330}
+#homeCategoryGrid{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+#homeCategoryGrid::-webkit-scrollbar{display:none}
+#homeCategoryGrid .home-category-card{flex:0 0 142px;min-height:138px;padding:12px;border:1px solid #f0e2e8;border-radius:16px;background:#fff;scroll-snap-align:start;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+#homeCategoryGrid .home-category-card:hover{transform:translateY(-2px);border-color:#e8bbce;box-shadow:0 8px 20px #5b2a410d}
+#homeCategoryGrid .home-category-name{min-height:38px;font-size:12px;line-height:1.35;color:#583b49}
+#homeCategoryGrid .home-category-art{height:74px}
+#homeCategoryGrid .home-category-art img{object-fit:contain}
+#homeCategoryGrid .home-category-card.active{border-color:#d97b9e;background:#fff2f7;box-shadow:0 6px 16px #b33a6b12}
+.home-category-reset.active{color:#d82c79}
+#homeMostPopular,#homeDealsSection,#homeNewArrivalsSection,#homeRecommendedSection,#homeNearMeSection{display:none!important}
+.home-discovery-section{margin:8px 0 32px;scroll-margin-top:90px}
+.home-discovery-heading{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 16px}
+.home-discovery-heading h2{margin:0;font:500 clamp(26px,3vw,34px)/1.12 Georgia,"Times New Roman",serif;letter-spacing:-.6px;color:#3b2330}
+.home-discovery-heading p{margin:7px 0 0;color:#846c78;font-size:14px}
+.home-discovery-count{flex:none;color:#907985;font-size:12px}
+.home-discovery-grid{columns:4 220px;column-gap:18px}
+.discovery-card{position:relative;display:inline-block;width:100%;margin:0 0 18px;break-inside:avoid;overflow:hidden;border:1px solid #f0e7eb;border-radius:18px;background:#fff;box-shadow:0 3px 14px #482a3708;vertical-align:top;transition:transform .2s ease,box-shadow .2s ease}
+.discovery-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #482a3715}
+.discovery-card[role=link]{cursor:pointer}
+.discovery-main{display:block;width:100%;padding:0;border:0;background:transparent;color:inherit;text-align:left}
+.discovery-photo{position:relative;display:grid;min-height:118px;place-items:center;overflow:hidden;background:linear-gradient(120deg,#f9edf1,#f3e8ec 45%,#faf2f5);isolation:isolate}
+.discovery-photo:has(img:not(.is-loaded)):before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(100deg,transparent 25%,#fff9 45%,transparent 65%);transform:translateX(-100%);animation:glow-shimmer 1.5s infinite}
+.discovery-photo img{position:relative;z-index:1;display:block;width:100%;height:auto;max-height:none;object-fit:contain}
+.discovery-copy{padding:13px 14px 15px}
+.discovery-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:7px;color:#947c88;font-size:11px}
+.discovery-chip{display:inline-flex;align-items:center;gap:5px;padding:5px 9px;border-radius:999px;background:#fbf0f4;color:#a34168;font-size:10px;font-weight:750;letter-spacing:.02em}
+.discovery-copy h3{margin:0;color:#35232c;font-size:15px;line-height:1.38;font-weight:750}
+.discovery-copy p{margin:6px 0 0;color:#816b76;font-size:12px;line-height:1.5}
+.discovery-product-footer{display:flex;justify-content:space-between;align-items:center;gap:9px;margin-top:11px}
+.discovery-price{color:#3a2330;font-size:15px;font-weight:800}
+.discovery-actions{display:flex;align-items:center;gap:7px}
+.discovery-icon-button{display:grid;width:36px;height:36px;flex:none;place-items:center;border:1px solid #f0e2e8;border-radius:50%;background:#fff;color:#c64278;font-size:20px;line-height:1}
+.discovery-icon-button:hover,.discovery-icon-button[aria-pressed=true]{background:#fff0f5;color:#ca2a70}
+.discovery-favourite{position:absolute;top:10px;right:10px;z-index:3;box-shadow:0 2px 9px #3f25341f}
+.discovery-shop-photo{min-height:168px;background:linear-gradient(145deg,#f8e4ed,#f2d5e0)}
+.discovery-shop-photo img{width:100%;height:100%;min-height:168px;max-height:225px;object-fit:cover}
+.discovery-shop-initial{position:absolute;display:grid;width:72px;height:72px;place-items:center;border:1px solid #ffffffb3;border-radius:24px;background:#fff8;color:#8f4969;font-size:32px;backdrop-filter:blur(8px)}
+.discovery-shop-button{margin-top:12px;padding:9px 13px;border-radius:999px;background:#f8edf2;color:#873452;font-size:12px;font-weight:750}
+.discovery-editorial{padding:0}
+.discovery-editorial .discovery-photo{min-height:172px}
+.discovery-editorial .discovery-photo img{width:100%;max-height:300px;object-fit:cover}
+.discovery-editorial .discovery-copy{padding:15px}
+.discovery-editorial h3{font:500 22px/1.16 Georgia,"Times New Roman",serif}
+.discovery-promo{padding:20px;background:linear-gradient(150deg,#f8e8ed,#f5dbe5)}
+.discovery-promo .discovery-promo-mark{font-size:29px}
+.discovery-promo h3{margin-top:10px;font:500 22px/1.15 Georgia,"Times New Roman",serif}
+.discovery-promo p{font-size:13px}
+.discovery-promo button{margin-top:13px;padding:10px 14px;border-radius:999px;background:#3b2330;color:#fff;font-size:12px;font-weight:750}
+.home-discovery-empty{padding:25px;border:1px dashed #e8d6df;border-radius:18px;background:#fff;color:#846c78;text-align:center}
+@keyframes glow-shimmer{to{transform:translateX(100%)}}
+@media(max-width:900px){.home-discovery-grid{columns:3 210px}}
+@media(max-width:680px){
+	body.home-screen>header{padding-right:14px;padding-left:14px}
+	.home-main{padding:14px 16px calc(98px + env(safe-area-inset-bottom))}
+	.home-welcome{margin-top:8px}
+	.home-welcome h1{font-size:clamp(32px,8vw,42px)}
+	.home-promo{grid-template-columns:minmax(0,1.2fr) minmax(100px,.8fr);min-height:0;padding:19px;border-radius:20px}
+	.home-promo-art{min-height:130px}
+	.home-promo-art img{max-height:150px}
+	.home-promo h2{font-size:clamp(23px,6.6vw,30px)}
+	.home-promo p{font-size:12px}
+	.home-discovery-grid{columns:2;column-gap:12px}
+	.discovery-card{margin-bottom:12px;border-radius:15px}
+	.discovery-copy{padding:11px}
+	.discovery-copy h3{font-size:14px}
+	.discovery-photo{min-height:95px}
+	.discovery-shop-photo{min-height:124px}
+	.discovery-shop-photo img{min-height:124px}
+	.discovery-editorial .discovery-photo{min-height:128px}
+	.discovery-promo{padding:14px}
+	.discovery-promo h3,.discovery-editorial h3{font-size:19px}
+	.home-discovery-heading{align-items:flex-start}
+	.home-discovery-count{padding-top:5px}
+	#homeCategoryGrid .home-category-card{flex-basis:128px;min-height:126px}
+	#homeCategoryGrid .home-category-art{height:65px}
+}
+@media(max-width:370px){
+	.home-main{padding-right:12px;padding-left:12px}
+	.home-promo{padding:15px}
+	#homeCategoryGrid .home-category-card{flex-basis:116px}
+	.home-discovery-grid{column-gap:9px}
+	.discovery-copy{padding:9px}
+}
+@media(prefers-reduced-motion:reduce){.discovery-card,#homeCategoryGrid .home-category-card{transition:none}.discovery-photo:has(img:not(.is-loaded)):before{animation:none}}
+</style>
 </head>
 <body>
 <header><div class="home-header-left"><button class="headbtn" type="button" aria-label="Go to home" onclick="home()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6M9 12h11"/></svg></button><div class="brand">Glow<b>Hub</b></div></div><div class="home-header-actions"><button class="headbtn notify-button" type="button" aria-label="Notifications" onclick="openPanel('notifications')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><b id="notificationBadge" class="notify-count" hidden>0</b></button><button class="headbtn" type="button" aria-label="Wishlist" onclick="openPanel('wishlist')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.8 4.8 0 0 1 12 6.4a4.8 4.8 0 0 1 8.8 2.4Z"/></svg></button><button class="headbtn" type="button" aria-label="Share GlowHub" onclick="shareApp()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg></button></div><div class="legacy-header"><div class="brand">Glow<b>Hub</b> ✦</div><div><button class="headbtn legacy-notify" type="button" aria-label="Notifications" onclick="openPanel('notifications')"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><b id="notificationBadgeLegacy" class="notify-count" hidden>0</b></button> <button class="headbtn" onclick="openPanel('profile')">♙ Account</button> <button class="headbtn" onclick="openPanel('cart')">🛍 Cart <b id="cartbadge">0</b></button></div></div></header>
 <main id="homeView" class="home-main">
 <div id="homeContent">
 <div class="home-welcome"><h1>Beauty, made yours.</h1><p>Discover beauty essentials from shops across Ghana.</p></div>
-<label class="home-product-search" id="homeProductSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="homeProductSearchInput" type="search" placeholder="What beauty product are you looking for?" aria-label="Search GlowHub products" oninput="renderProducts()"><button type="button" aria-label="Clear search" onclick="clearGlowHubSearch()">×</button></label>
+<label class="home-product-search" id="homeProductSearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="homeProductSearchInput" type="search" placeholder="Search beauty products, shops and more..." aria-label="Search GlowHub products and shops" oninput="renderProducts()"><button type="button" aria-label="Clear search" onclick="clearGlowHubSearch()">×</button></label>
 <section class="home-promo" aria-label="GlowHub beauty picks"><div class="home-promo-copy"><span class="home-promo-kicker">Your beauty, your ritual</span><h2>Find the little things that make you glow.</h2><p>Browse skincare, haircare, fragrance and more from Ghanaian beauty shops.</p><button class="btn" type="button" onclick="showAllGlowHubProducts()">Explore products</button></div><div class="home-promo-art"><img src="assets/face-facts-niacinamide-serum.jpeg" alt="Face Facts Niacinamide Serum" loading="eager"></div></section>
 <aside class="home-promo-secondary"><div><strong>Beauty finds close to home</strong><span>Discover local shops and explore their locations around Accra.</span></div><button class="btn light" type="button" onclick="openShopMap()">Explore nearby shops</button></aside>
-<section class="home-store-section" id="homeCategoriesSection"><div class="home-section-heading"><h2>Shop by category</h2></div><div id="homeCategoryGrid" class="home-category-grid"></div></section>
+<section class="home-store-section" id="homeCategoriesSection"><div class="home-section-heading"><h2>Shop by category</h2><button class="home-all-link home-category-reset" type="button" onclick="setHomeCategory('All','Most popular')">All beauty</button></div><div id="homeCategoryGrid" class="home-category-grid" aria-label="Beauty categories"></div></section>
+<section class="home-discovery-section" id="homeDiscoverySection" aria-labelledby="homeDiscoveryTitle"><div class="home-discovery-heading"><div><h2 id="homeDiscoveryTitle">Discover your next favorite</h2><p>Fresh finds, beauty rituals and local shops worth knowing.</p></div><span class="home-discovery-count" id="homeDiscoveryCount"></span></div><div class="home-discovery-grid" id="homeDiscoveryGrid" aria-live="polite"></div></section>
 <section class="home-store-section" id="homeMostPopular"><div class="home-section-heading"><h2 id="homePopularTitle">Most Popular</h2><button class="home-all-link" type="button" onclick="showAllGlowHubProducts()">See all <span aria-hidden="true">›</span></button></div><p id="homePopularNote" class="muted home-popular-note"></p><div id="homePopularProducts" class="home-product-track" aria-label="Popular products"></div></section>
 <section class="home-store-section" id="homeDealsSection"><div class="home-section-heading"><h2>Daily Beauty Deals</h2><button class="home-all-link" type="button" onclick="openSellerDashboard()">Sell on GlowHub</button></div><div id="homeDeals" class="home-product-track"></div></section>
 <section class="home-store-section" id="homeNewArrivalsSection"><div class="home-section-heading"><h2>New Arrivals</h2></div><div id="homeNewArrivals" class="home-product-track"></div></section>
@@ -682,6 +792,83 @@ window.renderShopDetails=function(index){ghCurrentRenderShopDetails(index);if(sh
 window.renderProducts=function(){const input=document.getElementById('homeProductSearchInput'),query=input?input.value.trim().toLowerCase():'',found=products.filter(product=>(category==='All'||String(product.homeCategory||product.category).toLowerCase()===String(category).toLowerCase())&&(`${product.name} ${product.brand||''} ${product.category||''} ${product.homeCategory||''} ${product.shop||''}`).toLowerCase().includes(query)),purchases=new Map();ghOrders.forEach(order=>order.items.forEach(item=>purchases.set(String(item.id),(purchases.get(String(item.id))||0)+Number(item.quantity||0))));const score=product=>(purchases.get(String(product.id))||0)*3+(wishlist.some(id=>String(id)===String(product.id))?1:0)+(ghReviews[product.id]?.length||0)*.25,ranked=found.slice().sort((a,b)=>score(b)-score(a)),title=document.getElementById('homePopularTitle'),note=document.getElementById('homePopularNote'),container=document.getElementById('homePopularProducts'),hasActivity=found.some(product=>score(product)>0);if(title)title.textContent=category==='All'?'Most Popular':(homeCategoryLabel||category);if(note)note.textContent=category!=='All'?'Filtered catalog results.':hasActivity?'Popularity reflects orders, favorites and reviews saved on this device.':'No on-device sales history yet; catalog items are shown while popularity builds.';if(container)container.innerHTML=ranked.length?ranked.map(homeProductCard).join(''):'<p class="empty">No matching products found.</p>';renderHomeSections()};
 function ghInitialize(){ghNotifications=ghRead('gh_notifications',ghNotifications);ghOrders=ghRead('gh_orders',ghOrders);ghReviews=ghRead('gh_reviews',ghReviews);ghChats=ghRead('gh_chats',ghChats);ghRestockWatches=ghRead('gh_restock_watches',ghRestockWatches);ghPreferences=ghRead('gh_preferences',ghPreferences);ghNewProductIds=ghRead('gh_new_product_ids',ghNewProductIds);document.getElementById('sellerShopSelect')?.removeAttribute('onchange');renderNotificationBadge();renderShops();renderProducts();renderCategories();renderHomeSections();renderSellerDashboard();}
 ghInitialize();
+</script>
+<script>
+function discoveryImage(product){
+	const source=catalogProductImage(product),emoji=ghEscape(product.emoji||'🧴');
+	if(!source)return `<span class="discovery-image-fallback" aria-hidden="true">${emoji}</span>`;
+	return `<img src="${ghEscape(source)}" alt="${ghEscape(product.name)}" loading="lazy" decoding="async" onload="this.classList.add('is-loaded')" onerror="this.onerror=null;this.replaceWith(document.createTextNode('${emoji}'))">`;
+}
+function discoveryProductCard(product,recommended=false){
+	const id=String(product.id),saved=wishlist.some(item=>String(item)===id),out=ghOut(product),discount=Number(product.originalPrice)>Number(product.price);
+	return `<article class="discovery-card discovery-product"><button class="discovery-main" type="button" data-discovery-action="product" data-product-id="${ghEscape(id)}" aria-label="View ${ghEscape(product.name)}"><div class="discovery-photo">${discoveryImage(product)}</div><div class="discovery-copy"><div class="discovery-meta"><span class="discovery-chip">${ghEscape(product.categoryLabel||product.homeCategory||product.category||'Beauty')}</span>${recommended?'<span class="discovery-chip">Recommended for you</span>':''}${discount?`<span class="discovery-chip">-${Math.round((1-Number(product.price)/Number(product.originalPrice))*100)}%</span>`:''}</div><h3>${ghEscape(product.name)}</h3><p>${ghEscape(product.brand||product.shop||'GlowHub')} · ${ghEscape(product.shop||'GlowHub')}</p><div class="discovery-product-footer"><strong class="discovery-price">${fmt(product.price)}</strong><span class="muted">${out?'Out of stock':ghAvailable(product)?'Available':'View details'}</span></div></div></button><button class="discovery-icon-button discovery-favourite" type="button" data-discovery-action="wishlist" data-product-id="${ghEscape(id)}" aria-label="${saved?'Remove from':'Add to'} wishlist: ${ghEscape(product.name)}" aria-pressed="${saved}">${saved?'♥':'♡'}</button></article>`;
+}
+function discoveryShopCard(shop,index){
+	const shopProducts=products.filter(product=>product.shop===shop.name),spotlight=shopProducts[0];
+	return `<article class="discovery-card discovery-shop"><button class="discovery-main" type="button" data-discovery-action="shop" data-shop-index="${index}" aria-label="Visit ${ghEscape(shop.name)}"><div class="discovery-photo discovery-shop-photo">${spotlight?discoveryImage(spotlight):`<span class="discovery-shop-initial" aria-hidden="true">${ghEscape(shop.emoji||'✿')}</span>`}</div><div class="discovery-copy"><div class="discovery-meta"><span class="discovery-chip">Beauty shop</span>${shop.verified===true?'<span class="discovery-chip">Verified</span>':''}</div><h3>${ghEscape(shop.name)}</h3><p>${ghEscape(shop.area||'Local beauty shop')}${shop.approximate?' · Approximate location':''}</p><span class="discovery-shop-button">Explore shop <span aria-hidden="true">→</span></span></div></button></article>`;
+}
+function discoveryEditorialCard(product){
+	return `<article class="discovery-card discovery-editorial"><button class="discovery-main" type="button" data-discovery-action="product" data-product-id="${ghEscape(product.id)}" aria-label="Explore ${ghEscape(product.name)}"><div class="discovery-photo">${discoveryImage(product)}</div><div class="discovery-copy"><span class="discovery-chip">The Glow edit</span><h3>Little rituals, lovely results.</h3><p>Meet a feel-good beauty pick from a local shop and make it part of your everyday.</p></div></button></article>`;
+}
+function discoveryPromoCard(){
+	return `<article class="discovery-card discovery-promo"><button class="discovery-main" type="button" data-discovery-action="shops" aria-label="Discover local beauty shops"><span class="discovery-promo-mark" aria-hidden="true">✦</span><span class="discovery-chip">Made for your neighbourhood</span><h3>Good beauty is closer than you think.</h3><p>Meet independent beauty shops and explore their local collections.</p><span class="discovery-shop-button">Meet the shops <span aria-hidden="true">→</span></span></button></article>`;
+}
+function renderDiscoveryFeed(){
+	const grid=document.getElementById('homeDiscoveryGrid');
+	if(!grid)return;
+	const query=(document.getElementById('homeProductSearchInput')?.value||'').trim().toLowerCase();
+	const matches=products.filter(product=>{
+		const productCategory=String(product.homeCategory||product.category||'').toLowerCase();
+		const matchesCategory=category==='All'||productCategory===String(category).toLowerCase();
+		const searchable=`${product.name} ${product.brand||''} ${product.category||''} ${product.homeCategory||''} ${product.categoryLabel||''} ${product.shop||''} ${product.description||''}`.toLowerCase();
+		return matchesCategory&&searchable.includes(query);
+	});
+	const matchingShops=shops.map((shop,index)=>({shop,index})).filter(({shop})=>{
+		const associated=matches.filter(product=>product.shop===shop.name);
+		const shopText=`${shop.name} ${shop.area||''}`.toLowerCase();
+		return query?shopText.includes(query)||associated.length>0:category==='All'||associated.length>0;
+	});
+	const recommendedIds=new Set(matches.filter(product=>ghPreferences.includes(product.category)).slice(0,2).map(product=>String(product.id)));
+	if(!recommendedIds.size)matches.filter(product=>product.isPopular).slice(0,2).forEach(product=>recommendedIds.add(String(product.id)));
+	if(!recommendedIds.size&&!query)matches.slice(0,2).forEach(product=>recommendedIds.add(String(product.id)));
+	const counts=document.getElementById('homeDiscoveryCount');
+	if(counts)counts.textContent=`${matches.length+matchingShops.length} ${matches.length+matchingShops.length===1?'find':'finds'}`;
+	document.querySelector('.home-category-reset')?.classList.toggle('active',category==='All');
+	document.querySelectorAll('#homeCategoryGrid .home-category-card').forEach(button=>{
+		button.classList.toggle('active',String(button.getAttribute('onclick')||'').includes(`'${category}'`));
+	});
+	const cards=[];
+	if(!query&&category==='All'&&matches.length>2)cards.push(discoveryEditorialCard(matches[0]));
+	matches.forEach((product,index)=>{
+		cards.push(discoveryProductCard(product,recommendedIds.has(String(product.id))));
+		if(!query&&category==='All'&&index===2)cards.push(discoveryPromoCard());
+		if((index+1)%4===0&&matchingShops.length){
+			const shop=matchingShops.shift();
+			cards.push(discoveryShopCard(shop.shop,shop.index));
+		}
+	});
+	matchingShops.forEach(({shop,index})=>cards.push(discoveryShopCard(shop,index)));
+	grid.innerHTML=cards.length?cards.join(''):'<div class="home-discovery-empty">No finds match that search. Try another product, shop or category.</div>';
+}
+const ghRenderHomeSections=window.renderHomeSections;
+window.renderHomeSections=function(){if(typeof ghRenderHomeSections==='function')ghRenderHomeSections();renderDiscoveryFeed()};
+const ghShowProductDetails=window.showProductDetails;
+window.showProductDetails=function(id){const product=products.find(item=>String(item.id)===String(id));if(product&&typeof ghShowProductDetails==='function')ghShowProductDetails(product.id)};
+const ghAddCart=window.addCart;
+window.addCart=function(id,quantity){const product=products.find(item=>String(item.id)===String(id));return product&&typeof ghAddCart==='function'?ghAddCart(product.id,quantity):false};
+const ghToggleWish=window.toggleWish;
+window.toggleWish=function(id){const product=products.find(item=>String(item.id)===String(id));if(product&&typeof ghToggleWish==='function'){ghToggleWish(product.id);renderDiscoveryFeed()}};
+window.setHomeCategory=function(value,label){category=value;homeCategoryLabel=label||value;renderProducts();document.getElementById('homeDiscoverySection')?.scrollIntoView({behavior:'smooth',block:'start'})};
+window.showAllGlowHubProducts=function(){category='All';homeCategoryLabel='Most popular';const input=document.getElementById('homeProductSearchInput');if(input)input.value='';renderProducts();document.getElementById('homeDiscoverySection')?.scrollIntoView({behavior:'smooth',block:'start'})};
+document.getElementById('homeDiscoveryGrid')?.addEventListener('click',event=>{
+	const action=event.target.closest('[data-discovery-action]');
+	if(!action)return;
+	if(action.dataset.discoveryAction==='product')showProductDetails(action.dataset.productId);
+	if(action.dataset.discoveryAction==='wishlist')toggleWish(action.dataset.productId);
+	if(action.dataset.discoveryAction==='shop')openShopDetails(Number(action.dataset.shopIndex));
+	if(action.dataset.discoveryAction==='shops')openShops();
+});
+renderDiscoveryFeed();
 </script>
 <div class="share-app-overlay" id="shareAppDialog" hidden onclick="if(event.target===this)closeShareAppDialog()"><section class="share-app-dialog" role="dialog" aria-modal="true" aria-labelledby="shareAppTitle"><button class="share-app-close" id="shareAppClose" type="button" aria-label="Close share options" onclick="closeShareAppDialog()">×</button><h2 id="shareAppTitle">Share GlowHub</h2><p>Check out GlowHub beauty app!</p><label for="shareAppUrl" class="muted">App link</label><input class="share-app-url" id="shareAppUrl" type="text" readonly><button class="btn share-app-copy" type="button" onclick="copyShareAppLink()">Copy link</button><div class="share-app-options"><a id="shareAppWhatsApp" target="_blank" rel="noopener">WhatsApp</a><a id="shareAppSms">SMS</a><a id="shareAppEmail">Email</a></div><p class="share-app-warning" id="shareAppWarning" hidden>This is a local preview address and other people cannot open it. Publish GlowHub to a web host to share a public link.</p></section></div>
 </body></html>
